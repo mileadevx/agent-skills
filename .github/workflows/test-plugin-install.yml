@@ -8,7 +8,7 @@ on:
 jobs:
   validate-skills:
     name: Validate skill content
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
 
@@ -23,7 +23,7 @@ jobs:
   validate:
     name: Validate plugin structure
     needs: validate-skills
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v6
 
@@ -35,7 +35,7 @@ jobs:
 
   test-install:
     name: Test plugin installation
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: validate
     steps:
       - uses: actions/checkout@v6
